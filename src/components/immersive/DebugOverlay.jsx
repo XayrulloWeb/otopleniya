@@ -30,6 +30,15 @@ export const DebugOverlay = forwardRef((props, ref) => {
   const initialReadyRef  = useRef(null);
   const initialTargetRef = useRef(null);
 
+  // Guided scroll refs
+  const currentStepRef = useRef(null);
+  const targetStepRef = useRef(null);
+  const currentChapterFrameRef = useRef(null);
+  const targetChapterFrameRef = useRef(null);
+  const transitioningRef = useRef(null);
+  const wheelAccumulatorRef = useRef(null);
+  const guidedEnabledRef = useRef(null);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('debug') === '1') {
@@ -40,7 +49,7 @@ export const DebugOverlay = forwardRef((props, ref) => {
   useImperativeHandle(ref, () => ({
     updateInfo({
       progress, requestedFrame, renderedFrame, velocity,
-      canvasWidth, canvasHeight, dpr, stats,
+      canvasWidth, canvasHeight, dpr, stats, guided,
     }) {
       if (!isVisible) return;
 
@@ -63,6 +72,30 @@ export const DebugOverlay = forwardRef((props, ref) => {
         if (cacheLimitRef.current)    cacheLimitRef.current.textContent   = stats.cacheLimit;
         if (initialReadyRef.current)  initialReadyRef.current.textContent = stats.initialReady;
         if (initialTargetRef.current) initialTargetRef.current.textContent = stats.initialTarget;
+      }
+
+      if (guided) {
+        if (currentStepRef.current) {
+          currentStepRef.current.textContent = guided.currentStep;
+        }
+        if (targetStepRef.current) {
+          targetStepRef.current.textContent = guided.targetStep;
+        }
+        if (currentChapterFrameRef.current) {
+          currentChapterFrameRef.current.textContent = guided.currentChapterFrame;
+        }
+        if (targetChapterFrameRef.current) {
+          targetChapterFrameRef.current.textContent = guided.targetChapterFrame;
+        }
+        if (transitioningRef.current) {
+          transitioningRef.current.textContent = guided.transitioning ? 'true' : 'false';
+        }
+        if (wheelAccumulatorRef.current) {
+          wheelAccumulatorRef.current.textContent = guided.wheelAccumulator.toFixed(2);
+        }
+        if (guidedEnabledRef.current) {
+          guidedEnabledRef.current.textContent = guided.guidedEnabled ? 'true' : 'false';
+        }
       }
     },
   }), [isVisible]);
@@ -102,6 +135,16 @@ export const DebugOverlay = forwardRef((props, ref) => {
         <Row label="Cache limit"    refProp={cacheLimitRef}    init="-" />
         <Row label="Initial ready"  refProp={initialReadyRef}  init="0" />
         <Row label="Initial target" refProp={initialTargetRef} init="-" />
+
+        <div className="col-span-2 my-1 border-t border-white/10" />
+
+        <Row label="Current step"   refProp={currentStepRef}          init="0" />
+        <Row label="Target step"    refProp={targetStepRef}           init="0" />
+        <Row label="Current frame"  refProp={currentChapterFrameRef}  init="28" />
+        <Row label="Target frame"   refProp={targetChapterFrameRef}   init="28" />
+        <Row label="Transitioning"  refProp={transitioningRef}        init="false" />
+        <Row label="Wheel acc"      refProp={wheelAccumulatorRef}     init="0" />
+        <Row label="Guided enabled" refProp={guidedEnabledRef}        init="true" />
       </div>
     </div>
   );

@@ -24,15 +24,18 @@ export const SequenceLoader = ({ readyCount, targetCount, isReady, onSkip }) => 
   const pct = targetCount > 0 ? Math.round((readyCount / targetCount) * 100) : 0;
 
   const handleSkip = () => {
-    // If Lenis was stopped during loading, re-enable it first
+    window.dispatchEvent(new CustomEvent('hero:skip'));
+
     if (lenis) {
       lenis.start();
-      lenis.scrollTo('#test-content', { duration: 1.2, offset: 0 });
+      lenis.scrollTo('#solutions', { duration: 1.2, offset: 0 });
     } else {
-      const target = document.querySelector('#test-content');
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      document
+        .querySelector('#solutions')
+        ?.scrollIntoView({ behavior: 'smooth' });
     }
-    if (onSkip) onSkip();
+
+    onSkip?.();
   };
 
   if (isReady || timedOut) return null;

@@ -66,6 +66,7 @@ class SequenceEngine {
 
     this.everLoaded = 0;
     this.failedCount = 0;
+    this.initialReadyCount = 0;
     this.initialPhase = true;
     this.isSlow = isSlowConnection();
     this.isTabVisible = true;
@@ -395,6 +396,7 @@ class SequenceEngine {
     for (let i = 1; i <= this.cfg.initialPriorityCount; i++) {
       if (this.getStatus(i) === STATUS.READY || this.frameCache.has(i)) readyOnly++;
     }
+    this.initialReadyCount = readyOnly;
     this._onReadyCountChange(readyOnly);
 
     if (this.debug) {
@@ -480,7 +482,7 @@ class SequenceEngine {
       activeJobs: this.activeJobs.size,
       concurrencyLimit: this.cfg.concurrency,
       cacheLimit: this.cfg.cacheLimit,
-      initialReady: 0,
+      initialReady: this.initialReadyCount,
       initialTarget: this.cfg.readyThreshold,
       direction: this.direction,
     };
@@ -560,6 +562,7 @@ class SequenceEngine {
     this.frameStatus.clear();
     this.jobQueue.clear();
     this.retryCount.clear();
+    this.initialReadyCount = 0;
     this.onFrameReadyCb = null;
   }
 }
@@ -624,9 +627,8 @@ export function useImageSequence() {
       };
     }
     const stats = engineRef.current.getStats();
-    stats.initialReady = readyCount;
     return stats;
-  }, [readyCount]);
+  }, []);
 
   return {
     requestFrame,

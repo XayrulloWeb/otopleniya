@@ -69,6 +69,19 @@ export const SEQUENCE_CONFIG = {
   },
 };
 
+export const cinematicEase = (t) =>
+  t < 0.5
+    ? 4 * t * t * t
+    : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+export const GUIDED_SCROLL_CONFIG = {
+  frames: [28, 88, 148, 205, 232],
+  duration: 1.35,
+  wheelThreshold: 20,
+  cooldown: 120,
+  easing: cinematicEase,
+};
+
 export const getChapter = (frame) => {
   for (const ch of SEQUENCE_CONFIG.chapters) {
     if (frame >= ch.start && frame <= ch.end) return ch.name;

@@ -9,7 +9,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export const SequenceCanvas = forwardRef(({ getFrameSource, findNearestCached, setRenderedFrame, setPendingRenderFrame }, ref) => {
   const canvasRef   = useRef(null);
   const contextRef  = useRef(null);
-  const rafId       = useRef(null);
   const requestedFrameRef = useRef(1);
   const renderedFrameRef  = useRef(-1);
 
@@ -114,7 +113,6 @@ export const SequenceCanvas = forwardRef(({ getFrameSource, findNearestCached, s
     return () => {
       window.removeEventListener('resize', handleResize);
       if (resizeRaf) cancelAnimationFrame(resizeRaf);
-      if (rafId.current) cancelAnimationFrame(rafId.current);
     };
   }, [renderCanvas]);
 

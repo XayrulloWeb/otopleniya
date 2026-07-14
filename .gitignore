@@ -13,3 +13,7 @@ Images/
 
 # Local scratch scripts.
 test.cjs
+
+# Local dev server logs.
+vite-dev.log
+vite-dev.err.log
