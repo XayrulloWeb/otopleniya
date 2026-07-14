@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Heavy source sequence; runtime site uses public/sequence-runtime instead.
+public/sequence/
+
+# Source/upscale working files are not required for the web app.
+Images/
+
+# Local scratch scripts.
+test.cjs
