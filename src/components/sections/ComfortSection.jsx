@@ -1,63 +1,97 @@
-const solutions = [
-  {
-    title: 'Проектирование',
-    text: 'Расчёт теплопотерь, трассировка контуров и подбор оборудования под конкретный дом.',
-  },
-  {
-    title: 'Оборудование',
-    text: 'Котлы, коллекторы, насосные группы, радиаторы и тёплый пол в единой системе.',
-  },
-  {
-    title: 'Монтаж и сервис',
-    text: 'Аккуратная установка, запуск, настройка автоматики и дальнейшее обслуживание.',
-  },
+import { Boiler3DGate } from './boiler3d/Boiler3DGate';
+import { ComfortCTA } from './comfort/ComfortCTA';
+import { HeatJourney } from './comfort/HeatJourney';
+import { ProcessTimeline } from './comfort/ProcessTimeline';
+import { SolutionsGrid } from './comfort/SolutionsGrid';
+import { SystemStory } from './comfort/SystemStory';
+
+const introFacts = [
+  'Проектирование',
+  'Монтаж',
+  'Автоматика',
+  'Сервис',
 ];
 
 export const ComfortSection = () => {
   return (
     <section
-      id="test-content"
-      className="min-h-screen bg-[#F3EFE7] px-5 py-24 text-[#17191B] md:px-8 md:py-32"
+      id="solutions"
+      className="relative isolate bg-[#F6F1E9] text-[#17191B]"
     >
-      <div id="solutions" className="mx-auto max-w-6xl">
-        <p className="hero-label mb-6 text-[#A96D2E]">Системный подход</p>
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
-          <h2 className="max-w-4xl text-[clamp(2.6rem,6vw,6rem)] font-medium leading-[0.98]">
-            Инженерия, которую вы не замечаете
-          </h2>
-          <p className="max-w-xl text-lg leading-8 text-[#4D4740]">
-            Проектируем системы отопления, которые работают тихо, эффективно и
-            предсказуемо. От первого расчёта до запуска оборудования.
-          </p>
-        </div>
+      <span
+        id="test-content"
+        className="absolute left-0 top-0 h-px w-px overflow-hidden"
+        aria-hidden="true"
+      />
 
-        <div className="mt-16 grid gap-4 md:grid-cols-3">
-          {solutions.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-lg border border-[#17191B]/12 bg-white/45 p-6 shadow-[0_18px_60px_rgba(23,25,27,0.08)]"
-            >
-              <div className="mb-8 h-1 w-16 bg-[#A96D2E]" />
-              <h3 className="text-2xl font-semibold">{item.title}</h3>
-              <p className="mt-4 text-sm leading-6 text-[#5E5851]">{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.025] mix-blend-multiply"
+        style={{
+          backgroundImage: 'url("/textures/paper-noise.webp")',
+          backgroundRepeat: 'repeat',
+          backgroundSize: '180px 180px',
+        }}
+      />
 
-      <div id="contact" className="mx-auto mt-24 max-w-6xl border-t border-[#17191B]/12 pt-10">
-        <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <p className="hero-label mb-3 text-[#A96D2E]">Следующий шаг</p>
-            <h3 className="text-3xl font-medium md:text-5xl">Подготовим предварительный расчёт</h3>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-48 bg-gradient-to-b from-[#D8D0C3] via-[#EEE8DE] to-[#F6F1E9]"
+      />
+
+      <div className="relative z-10">
+        <div className="mx-auto flex min-h-[105vh] max-w-7xl flex-col justify-center px-5 pb-20 pt-28 md:px-8 md:pb-28 md:pt-36">
+          <div className="grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+            <div>
+              <p className="hero-label mb-6 text-[#A96D2E]">Живой контур тепла</p>
+              <h2 className="max-w-5xl text-5xl font-medium leading-[0.98] md:text-7xl lg:text-8xl">
+                Тепло начинается не с оборудования.
+                <span className="block text-[#A96D2E]">
+                  Оно начинается с точного расчёта.
+                </span>
+              </h2>
+            </div>
+
+            <div className="max-w-xl lg:justify-self-end">
+              <p className="text-lg leading-8 text-[#4F4942] md:text-xl md:leading-9">
+                Проектируем систему как единый организм: от источника тепла до
+                температуры каждого помещения. Дальше схема покажет, как энергия
+                проходит через котельную, коллектор, тёплый пол, автоматику и
+                превращается в стабильный комфорт.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#17191B] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#2A2D30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A96D2E]"
+                >
+                  Рассчитать систему
+                </a>
+                <a
+                  href="tel:+998000000000"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#17191B]/18 px-7 text-sm font-semibold text-[#17191B] transition-colors hover:border-[#A96D2E]/60 hover:text-[#A96D2E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A96D2E]"
+                >
+                  Связаться с инженером
+                </a>
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#6B6257]">
+                {introFacts.map((fact) => (
+                  <span key={fact} className="border-l border-[#A96D2E]/45 pl-3">
+                    {fact}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
-          <a
-            href="tel:+998000000000"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#17191B] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#2A2D30] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A96D2E]"
-          >
-            Связаться
-          </a>
         </div>
+
+        <SystemStory />
+        <HeatJourney />
+        <Boiler3DGate />
+        <SolutionsGrid />
+        <ProcessTimeline />
+        <ComfortCTA />
       </div>
     </section>
   );

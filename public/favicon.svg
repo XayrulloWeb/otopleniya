@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Heating system icon">
+  <rect width="64" height="64" rx="14" fill="#050505"/>
+  <path d="M19 43h26" stroke="#D68A43" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23 35h18" stroke="#D68A43" stroke-width="4" stroke-linecap="round"/>
+  <path d="M27 27h10" stroke="#D68A43" stroke-width="4" stroke-linecap="round"/>
+  <path d="M32 15c8 8 11 15 8 22-2 5-6 8-8 12-2-4-6-7-8-12-3-7 0-14 8-22Z" fill="none" stroke="#F3EEE7" stroke-width="4" stroke-linejoin="round"/>
+</svg>

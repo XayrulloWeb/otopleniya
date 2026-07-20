@@ -112,6 +112,23 @@ html.lenis body {
   pointer-events: none;
 }
 
+@keyframes hotspot-pulse {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.hotspot-pulse {
+  animation: hotspot-pulse 2.4s ease-out infinite;
+}
+
 @media (max-width: 767px) {
   .hero-vignette {
     background:
@@ -147,5 +164,9 @@ html.lenis body {
   .hero-final {
     filter: none !important;
     transform: none !important;
+  }
+
+  .hotspot-pulse {
+    animation: none;
   }
 }
